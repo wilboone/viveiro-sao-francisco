@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">
+  <defs>
+    <radialGradient id="sun" cx="50%" cy="40%" r="50%">
+      <stop offset="0" stop-color="#f6d98b"/>
+      <stop offset="1" stop-color="#f6d98b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8cc06f"/>
+      <stop offset="1" stop-color="#3f7a45"/>
+    </linearGradient>
+    <linearGradient id="leaf2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7d17f"/>
+      <stop offset="1" stop-color="#4b8a4c"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b2b"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="170" r="170" fill="url(#sun)"/>
+
+  <!-- caule -->
+  <path d="M200 330 C198 270 204 210 200 120" stroke="#5b4a2e" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+  <!-- folhas (pares opostos, como no cafeeiro) -->
+  <g>
+    <path d="M200 290 C160 300 110 290 80 255 C120 240 170 250 200 290Z" fill="url(#leaf)"/>
+    <path d="M200 290 C240 300 290 290 320 255 C280 240 230 250 200 290Z" fill="url(#leaf2)"/>
+    <path d="M200 290 C150 278 115 268 88 257" stroke="#2f5d36" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M200 290 C250 278 285 268 312 257" stroke="#2f5d36" stroke-width="2" fill="none" opacity=".6"/>
+  </g>
+  <g>
+    <path d="M201 225 C165 230 125 218 102 188 C138 176 178 188 201 225Z" fill="url(#leaf2)"/>
+    <path d="M201 225 C237 230 277 218 300 188 C264 176 224 188 201 225Z" fill="url(#leaf)"/>
+    <path d="M201 225 C160 213 130 200 108 190" stroke="#2f5d36" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M201 225 C242 213 272 200 294 190" stroke="#2f5d36" stroke-width="2" fill="none" opacity=".6"/>
+  </g>
+  <g>
+    <path d="M200 165 C172 168 142 156 126 132 C154 124 184 134 200 165Z" fill="url(#leaf)"/>
+    <path d="M200 165 C228 168 258 156 274 132 C246 124 216 134 200 165Z" fill="url(#leaf2)"/>
+  </g>
+  <path d="M200 125 C186 110 186 88 200 70 C214 88 214 110 200 125Z" fill="url(#leaf2)"/>
+
+  <!-- saquinho de muda -->
+  <path d="M135 320 H265 L255 420 Q200 432 145 420 Z" fill="url(#bag)"/>
+  <ellipse cx="200" cy="320" rx="65" ry="12" fill="#4a3826"/>
+  <ellipse cx="200" cy="318" rx="58" ry="8" fill="#6b5236"/>
+  <path d="M160 350 v50 M200 352 v56 M240 350 v50" stroke="#333" stroke-width="2" opacity=".6"/>
+</svg>

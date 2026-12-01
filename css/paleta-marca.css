@@ -1,0 +1,23 @@
+/* =========================================================
+   Paleta alternativa — cores da logomarca
+   ---------------------------------------------------------
+   NÃO está em uso. Para ativar, descomente no index.html a
+   linha <link rel="stylesheet" href="css/paleta-marca.css" />
+   (ela precisa vir DEPOIS de css/styles.css).
+   Para voltar à paleta original, comente a linha de novo.
+   ========================================================= */
+
+:root {
+  --green-900: #0b3a1e;   /* verde-escuro (derivado do #006329) */
+  --green-800: #006329;   /* verde principal da logo */
+  --green-600: #009035;   /* verde médio da logo */
+  --green-400: #9acb56;   /* verde-claro da logo */
+  --coffee: #563d12;      /* marrom da logo — botões e destaques */
+  --coffee-dark: #3d2b0c; /* marrom ao passar o mouse */
+}
+
+/* Números da faixa verde em amarelo da logo */
+.stats strong { color: #ffec00; }
+
+/* Rodapé no tom do verde da marca */
+.footer { background: #082c16; }
