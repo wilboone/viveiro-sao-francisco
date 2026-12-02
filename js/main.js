@@ -2,8 +2,35 @@
 // Viveiro São Francisco — interações
 // =========================================================
 
-// Número do WhatsApp (DDI + DDD + número, só dígitos). TODO: trocar pelo número real.
-const WHATSAPP = "5500000000000";
+// ----- WhatsApp: configure AQUI (vale para todos os botões do site) -----
+const WHATSAPP = {
+  // DDI 55 + DDD + número, só dígitos.
+  numero: "5573998337373",
+  // Mensagem que já aparece escrita quando a pessoa abre a conversa.
+  mensagemPadrao: "Olá! Vim pelo site do Viveiro São Francisco e gostaria de informações sobre mudas de café conilon.",
+};
+
+const linkWhatsApp = (texto) =>
+  `https://wa.me/${WHATSAPP.numero}?text=${encodeURIComponent(texto)}`;
+
+// "5527999998888" -> "(27) 99999-8888"
+const formatarTelefone = (n) => {
+  const local = n.replace(/^55/, "");
+  const ddd = local.slice(0, 2);
+  const resto = local.slice(2);
+  return `(${ddd}) ${resto.slice(0, resto.length - 4)}-${resto.slice(-4)}`;
+};
+
+// Links com data-whatsapp recebem o número e a mensagem
+// (data-whatsapp="texto" usa uma mensagem própria; vazio usa a padrão).
+document.querySelectorAll("[data-whatsapp]").forEach((el) => {
+  el.href = linkWhatsApp(el.dataset.whatsapp || WHATSAPP.mensagemPadrao);
+  el.target = "_blank";
+  el.rel = "noopener";
+});
+document.querySelectorAll("[data-whatsapp-numero]").forEach((el) => {
+  el.textContent = formatarTelefone(WHATSAPP.numero);
+});
 
 // ----- Menu mobile -----
 const toggle = document.querySelector(".nav-toggle");
@@ -49,6 +76,10 @@ const revealObserver = new IntersectionObserver(
 revealTargets.forEach((el) => revealObserver.observe(el));
 
 // ----- Contador dos números -----
+// data-since="2000" vira "anos desde 2000", atualizando sozinho a cada ano
+document.querySelectorAll("[data-since]").forEach((el) => {
+  el.dataset.count = new Date().getFullYear() - Number(el.dataset.since);
+});
 const counters = document.querySelectorAll("[data-count]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -59,9 +90,12 @@ const animateCount = (el) => {
   const duration = 1400;
   const start = performance.now();
   const step = (now) => {
-    const p = Math.min((now - start) / duration, 1);
+    const p = Math.min(Math.max((now - start) / duration, 0), 1);
     const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(target * eased) + suffix;
+    // data-decimals="1": conta com casa decimal (0,3 … 0,7 milhão) e termina no número exato
+    const casas = p < 1 ? Number(el.dataset.decimals || 0) : 0;
+    const valor = p < 1 ? target * eased : target;
+    el.textContent = valor.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }) + suffix;
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -79,6 +113,87 @@ const countObserver = new IntersectionObserver(
   { threshold: 0.5 }
 );
 counters.forEach((el) => countObserver.observe(el));
+
+// ----- Carrossel de fotos (seção Sobre) -----
+document.querySelectorAll(".carousel").forEach((carousel) => {
+  const track = carousel.querySelector(".carousel__track");
+  const slides = [...track.children];
+  const dotsBox = carousel.querySelector(".carousel__dots");
+  if (slides.length < 2) {
+    carousel.querySelectorAll(".carousel__btn, .carousel__dots").forEach((el) => (el.hidden = true));
+    return;
+  }
+
+  const dots = slides.map((_, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Foto ${i + 1} de ${slides.length}`);
+    dot.addEventListener("click", () => irPara(i));
+    dotsBox.appendChild(dot);
+    return dot;
+  });
+
+  let atual = 0;
+  let ultimoToque = 0; // momento da última navegação manual
+  const marcarPontos = (idx) =>
+    dots.forEach((d, i) => d.setAttribute("aria-current", String(i === idx)));
+  const irPara = (i, manual = true) => {
+    atual = (i + slides.length) % slides.length;
+    if (manual) ultimoToque = Date.now();
+    marcarPontos(atual);
+    track.scrollTo({ left: atual * track.clientWidth });
+  };
+  // Arrastar com o dedo/trackpad: só atualiza a posição quando a rolagem para
+  let parou;
+  track.addEventListener("scroll", () => {
+    clearTimeout(parou);
+    parou = setTimeout(() => {
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      if (idx !== atual) { atual = idx; ultimoToque = Date.now(); marcarPontos(atual); }
+    }, 150);
+  }, { passive: true });
+  marcarPontos(0);
+
+  carousel.querySelector(".carousel__btn--prev").addEventListener("click", () => irPara(atual - 1));
+  carousel.querySelector(".carousel__btn--next").addEventListener("click", () => irPara(atual + 1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); irPara(atual - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); irPara(atual + 1); }
+  });
+
+  // Passa sozinho a cada 5 s; pausa com o mouse em cima, com foco ou fora da tela
+  if (reduceMotion) return;
+  let pausado = false;
+  let visivel = false;
+  setInterval(() => {
+    if (visivel && !pausado && !document.hidden && Date.now() - ultimoToque > 5000) irPara(atual + 1, false);
+  }, 5000);
+  ["mouseenter", "focusin", "touchstart"].forEach((ev) =>
+    carousel.addEventListener(ev, () => (pausado = true), { passive: true }));
+  ["mouseleave", "focusout"].forEach((ev) =>
+    carousel.addEventListener(ev, () => (pausado = false)));
+  new IntersectionObserver(([e]) => (visivel = e.isIntersecting), { threshold: 0.5 }).observe(carousel);
+});
+
+// ----- Mapa: carrega só quando chega perto da tela -----
+const mapFrame = document.querySelector(".map__frame[data-src]");
+if (mapFrame) {
+  const carregarMapa = () => { mapFrame.src = mapFrame.dataset.src; };
+  if ("IntersectionObserver" in window) {
+    const mapObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          carregarMapa();
+          mapObserver.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    mapObserver.observe(mapFrame);
+  } else {
+    carregarMapa();
+  }
+}
 
 // ----- Formulário -> WhatsApp -----
 const form = document.getElementById("form-orcamento");
@@ -113,7 +228,7 @@ form.addEventListener("submit", (e) => {
   ].filter(Boolean);
 
   const texto = ["Olá! Gostaria de um orçamento de mudas de café conilon.", "", ...campos].join("\n");
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+  window.open(linkWhatsApp(texto), "_blank", "noopener");
 });
 
 form.querySelectorAll("input").forEach((input) =>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Viveiro São Francisco | Mudas de Café Conilon</title>
-  <meta name="description" content="Viveiro São Francisco: produção de mudas clonais de café conilon com qualidade, sanidade e procedência para a sua lavoura." />
+  <meta name="description" content="Viveiro São Francisco, em Itabela – BA: produção de mudas clonais de café conilon com qualidade, sanidade e procedência para a sua lavoura. Desde 2000." />
   <meta property="og:title" content="Viveiro São Francisco | Mudas de Café Conilon" />
   <meta property="og:description" content="Mudas clonais de café conilon selecionadas, sadias e prontas para o plantio." />
   <meta property="og:type" content="website" />
@@ -23,7 +23,7 @@
   <header class="header" id="topo">
     <div class="container header__inner">
       <a href="#topo" class="logo" aria-label="Viveiro São Francisco - início">
-        <img src="assets/logo/logo.svg" alt="Viveiro São Francisco" width="166" height="50" />
+        <img src="assets/logo/logo.svg" alt="Viveiro São Francisco - desde 2000" width="193" height="62" />
       </a>
 
       <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
@@ -44,6 +44,8 @@
 
     <!-- ===== HERO ===== -->
     <section class="hero">
+      <!-- Foto de fundo: assets/fotos/hero-viveiro.jpg (definida em css/styles.css, .hero__banner) -->
+      <div class="hero__banner">
       <div class="container hero__inner">
         <div class="hero__text">
           <p class="eyebrow">Mudas clonais de café conilon</p>
@@ -54,20 +56,17 @@
           </p>
           <div class="hero__actions">
             <a href="#contato" class="btn">Solicitar orçamento</a>
-            <a href="#mudas" class="btn btn--ghost">Conhecer as mudas</a>
+            <a href="#mudas" class="btn btn--ghost-light">Conhecer as mudas</a>
           </div>
         </div>
-
-        <div class="hero__art" aria-hidden="true">
-          <img src="assets/muda.svg" alt="" />
-        </div>
+      </div>
       </div>
 
       <div class="container">
         <ul class="stats">
-          <!-- TODO: substituir pelos números reais do viveiro -->
-          <li><strong data-count="20">0</strong><span>anos de experiência</span></li>
-          <li><strong data-count="500" data-suffix=" mil">0</strong><span>mudas por safra</span></li>
+          <!-- anos de experiência: calculado a partir de 2000 (data-since). TODO: confirmar o número de produtores atendidos -->
+          <li><strong data-since="2000">0</strong><span>anos de experiência</span></li>
+          <li><strong data-count="1" data-decimals="1" data-suffix=" milhão">0</strong><span>mudas por safra</span></li>
           <li><strong data-count="300" data-suffix="+">0</strong><span>produtores atendidos</span></li>
         </ul>
       </div>
@@ -77,9 +76,30 @@
     <section class="section" id="sobre">
       <div class="container split">
         <div class="split__media">
-          <div class="photo-placeholder">
-            <!-- TODO: trocar por uma foto real do viveiro (ex.: assets/viveiro.jpg) -->
-            <span>Foto do viveiro</span>
+          <!-- Carrossel de fotos: para adicionar/trocar, edite os <figure> abaixo
+               (fotos em assets/fotos/sobre/). Os pontinhos são criados sozinhos. -->
+          <div class="carousel" aria-roledescription="carrossel" aria-label="Fotos do viveiro">
+            <div class="carousel__track" tabindex="0">
+              <figure class="carousel__slide">
+                <img src="assets/fotos/sobre/01.jpg" alt="Muda de café conilon nas mãos, em meio às mudas do viveiro" loading="lazy" />
+              </figure>
+              <figure class="carousel__slide">
+                <img src="assets/fotos/sobre/02.jpeg" alt="Mudas de café conilon em estágio mais inicial nas bancadas do viveiro" loading="lazy" />
+              </figure>
+              <figure class="carousel__slide">
+                <div class="photo-placeholder"><span>Foto 3</span></div>
+              </figure>
+              <figure class="carousel__slide">
+                <div class="photo-placeholder"><span>Foto 4</span></div>
+              </figure>
+            </div>
+            <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Foto anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button class="carousel__btn carousel__btn--next" type="button" aria-label="Próxima foto">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <div class="carousel__dots"></div>
           </div>
         </div>
         <div class="split__text">
@@ -221,11 +241,11 @@
           <h2>Peça seu orçamento</h2>
           <p>Conte quantas mudas você precisa e quando pretende plantar. Retornamos o quanto antes.</p>
 
-          <!-- TODO: substituir pelos dados reais -->
+          <!-- WhatsApp: configurado em js/main.js. TODO: confirmar o e-mail -->
           <ul class="contact__list">
             <li>
               <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-              <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">(00) 00000-0000</a>
+              <a href="#contato" data-whatsapp data-whatsapp-numero>WhatsApp</a>
             </li>
             <li>
               <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -233,9 +253,27 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
-              <span>Endereço do viveiro, Cidade – ES</span>
+              <span>Itabela – BA</span>
             </li>
           </ul>
+
+          <!-- Mapa: coordenadas do viveiro -16.573939374910637, -39.583117143763985.
+               O endereço fica em data-src: o js/main.js só carrega o mapa quando a
+               pessoa rola até perto dele, para não atrasar a abertura do site. -->
+          <div class="map">
+            <iframe
+              class="map__frame"
+              title="Localização do Viveiro São Francisco em Itabela – BA"
+              data-src="https://maps.google.com/maps?q=-16.573939374910637,-39.583117143763985&amp;z=15&amp;hl=pt-BR&amp;output=embed"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+          <a class="btn btn--light map__btn"
+             href="https://www.google.com/maps/dir/?api=1&amp;destination=-16.573939374910637,-39.583117143763985"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Como chegar
+          </a>
         </div>
 
         <form class="form" id="form-orcamento" novalidate>
@@ -257,12 +295,12 @@
               <input id="plantio" name="plantio" type="month" />
             </div>
           </div>
-          <div class="form__row">
+          <div class="form__row form__row--grow">
             <label for="mensagem">Mensagem (opcional)</label>
             <textarea id="mensagem" name="mensagem" rows="3"></textarea>
           </div>
           <button type="submit" class="btn btn--block">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>
+            <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true"><path class="wa-bubble" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path class="wa-phone" d="M9.3 7.5c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-2.1Z"/></svg>
             Enviar pelo WhatsApp
           </button>
           <p class="form__error" role="alert" hidden>Preencha nome, cidade e quantidade.</p>
@@ -276,15 +314,17 @@
   <footer class="footer">
     <div class="container footer__inner">
       <a href="#topo" class="logo">
-        <img src="assets/logo/logo-rodape.svg" alt="Viveiro São Francisco" width="150" height="45" />
+        <img src="assets/logo/logo-rodape.svg" alt="Viveiro São Francisco - desde 2000" width="156" height="50" />
       </a>
       <p>© <span id="ano"></span> Viveiro São Francisco. Mudas de café conilon.</p>
     </div>
   </footer>
 
   <!-- Botão flutuante WhatsApp -->
-  <a class="whatsapp-float" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>
+  <!-- O número e a mensagem vêm de WHATSAPP, no topo de js/main.js -->
+  <a class="whatsapp-float" href="#contato" data-whatsapp aria-label="Falar no WhatsApp">
+    <span class="whatsapp-float__label">Fale conosco</span>
+    <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true"><path class="wa-bubble" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path class="wa-phone" d="M9.3 7.5c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-2.1Z"/></svg>
   </a>
 
   <script src="js/main.js"></script>

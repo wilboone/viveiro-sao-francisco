@@ -1,10 +1,10 @@
 /* =========================================================
    Paleta alternativa — cores da logomarca
    ---------------------------------------------------------
-   NÃO está em uso. Para ativar, descomente no index.html a
-   linha <link rel="stylesheet" href="css/paleta-marca.css" />
+   Ativada/desativada pela linha
+   <link rel="stylesheet" href="css/paleta-marca.css" /> no index.html
    (ela precisa vir DEPOIS de css/styles.css).
-   Para voltar à paleta original, comente a linha de novo.
+   Para voltar à paleta original, comente essa linha com <!-- -->.
    ========================================================= */
 
 :root {
@@ -19,5 +19,5 @@
 /* Números da faixa verde em amarelo da logo */
 .stats strong { color: #ffec00; }
 
-/* Rodapé no tom do verde da marca */
-.footer { background: #082c16; }
+/* O rodapé mantém o fundo #0f2216 de styles.css: é a mesma cor do miolo
+   do círculo em assets/logo/logo-rodape.svg. Se mudar um, mude o outro. */

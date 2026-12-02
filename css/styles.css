@@ -19,9 +19,10 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius: 14px;
+  --radius-btn: 8px;  /* cantos dos botões: 0 = quadrado, 999px = pílula */
   --shadow: 0 10px 30px -12px rgba(22, 48, 31, .25);
   --container: 1140px;
-  --header-h: 72px;
+  --header-h: 80px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -29,7 +30,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 
 body {
-  margin: 0;
+  margin: 3rem 0 0;
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -74,7 +75,7 @@ p  { margin: 0 0 1em; }
   gap: .5rem;
   padding: .9rem 1.6rem;
   border: 2px solid var(--coffee);
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   background: var(--coffee);
   color: var(--white);
   font: 600 1rem/1 var(--font-body);
@@ -106,8 +107,8 @@ p  { margin: 0 0 1em; }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 
 .logo { display: flex; align-items: center; text-decoration: none; }
-.logo img { height: 56px; width: auto; }
-.footer .logo img { height: 45px; }
+.logo img { height: 62px; width: auto; }
+.footer .logo img { height: 50px; }
 
 .nav { display: flex; align-items: center; gap: 1.8rem; }
 .nav a:not(.btn) {
@@ -137,30 +138,33 @@ p  { margin: 0 0 1em; }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: clamp(2.5rem, 6vw, 5rem) 0 3rem;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(127, 176, 105, .18), transparent 45%),
-    var(--cream);
+  padding: 0 0 3rem;
+  background: var(--cream);
   overflow: hidden;
+}
+/* Foto de fundo em largura total; termina onde começa a faixa dos números */
+.hero__banner {
+  position: relative;
+  padding: clamp(3.5rem, 9vw, 7rem) 0;
+  background:
+    linear-gradient(90deg, rgba(8, 28, 15, .88) 0%, rgba(8, 28, 15, .7) 45%, rgba(8, 28, 15, .2) 100%),
+    url("../assets/fotos/hero-viveiro.jpg") center 60% / cover no-repeat;
+  color: var(--white);
 }
 .hero__inner {
   display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 40rem);
 }
-.hero__lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+.hero__banner .eyebrow { color: var(--green-400); }
+.hero__banner h1 { color: var(--white); text-shadow: 0 2px 18px rgba(0, 0, 0, .25); }
+.hero__lead { font-size: 1.15rem; color: rgba(255, 255, 255, .88); max-width: 34rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
-.hero__art img { width: 100%; max-width: 420px; margin-inline: auto; animation: sway 6s ease-in-out infinite; transform-origin: 50% 90%; }
-
-@keyframes sway {
-  0%, 100% { transform: rotate(-1.5deg); }
-  50% { transform: rotate(1.5deg); }
-}
+.btn--ghost-light { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, .85); }
+.btn--ghost-light:hover { background: var(--white); color: var(--green-900); border-color: var(--white); }
 
 .stats {
   list-style: none;
-  margin: 3.5rem 0 0;
+  margin: 3rem 0 0;
   padding: 1.8rem;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -197,6 +201,56 @@ p  { margin: 0 0 1em; }
   box-shadow: var(--shadow);
 }
 .split__media img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ---------- Carrossel (seção Sobre) ---------- */
+.carousel {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--green-900);
+}
+.carousel__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 3px solid var(--green-400); outline-offset: -3px; }
+.carousel__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.carousel__slide img,
+.split__media .carousel__slide img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; box-shadow: none; }
+.carousel__slide .photo-placeholder { height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+
+.carousel__btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .85); color: var(--green-900);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  transition: background .2s, opacity .2s;
+}
+.carousel__btn:hover { background: var(--white); }
+.carousel__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.carousel__btn--prev { left: .8rem; }
+.carousel__btn--next { right: .8rem; }
+
+.carousel__dots {
+  position: absolute; left: 0; right: 0; bottom: 1rem;
+  display: flex; justify-content: center; gap: .5rem;
+}
+.carousel__dots button {
+  width: 10px; height: 10px; padding: 0;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .55);
+  transition: width .25s, background .25s;
+}
+.carousel__dots button[aria-current="true"] { width: 26px; background: var(--white); }
 
 .checklist { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .7rem; }
 .checklist li { display: flex; align-items: center; gap: .7rem; font-weight: 500; }
@@ -290,14 +344,34 @@ p  { margin: 0 0 1em; }
 .contact__list a { text-decoration: none; }
 .contact__list a:hover { text-decoration: underline; }
 
+/* Mapa: o fundo com o pino aparece enquanto o Google Maps carrega */
+.map {
+  position: relative;
+  margin-top: 2rem;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fb069' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z'/%3E%3Ccircle cx='12' cy='9' r='2.5'/%3E%3C/svg%3E") center / 44px no-repeat,
+    rgba(255, 255, 255, .06);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .5);
+}
+.map__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map__btn { margin-top: 1rem; }
+
 .form {
   background: var(--cream);
   color: var(--ink);
   padding: 2rem;
   border-radius: var(--radius);
   box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .5);
-  display: grid; gap: 1.1rem;
+  display: flex; flex-direction: column; gap: 1.1rem;
 }
+/* No computador, o formulário estica até a altura da coluna da esquerda
+   (que termina no botão "Como chegar"); quem cresce é a caixa de mensagem. */
+.contact .split--top { align-items: stretch; }
+.form .form__row--grow { flex: 1; display: flex; flex-direction: column; }
+.form .form__row--grow textarea { flex: 1; min-height: 6rem; }
 .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .form__row { display: grid; gap: .35rem; }
 .form label { font-size: .88rem; font-weight: 600; color: var(--green-800); }
@@ -327,10 +401,34 @@ p  { margin: 0 0 1em; }
   background: #25d366;
   display: grid; place-items: center;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  color: #fff;
+  text-decoration: none;
   transition: transform .2s;
 }
 .whatsapp-float:hover { transform: scale(1.08); }
-.whatsapp-float svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; }
+.whatsapp-float:focus-visible { outline: 3px solid var(--green-400); outline-offset: 3px; }
+.whatsapp-float svg { width: 32px; height: 32px; }
+
+/* Etiqueta "Fale conosco" que aparece ao passar o mouse (só em telas com mouse) */
+.whatsapp-float__label {
+  position: absolute; right: calc(100% + 12px); top: 50%;
+  transform: translate(8px, -50%);
+  white-space: nowrap;
+  padding: .45rem .8rem; border-radius: 8px;
+  background: var(--green-900); color: var(--cream);
+  font-size: .88rem; font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+@media (hover: hover) {
+  .whatsapp-float:hover .whatsapp-float__label,
+  .whatsapp-float:focus-visible .whatsapp-float__label { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* Ícone do WhatsApp (balão + telefone), usado no botão flutuante e no formulário */
+.icon-wa .wa-bubble { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.icon-wa .wa-phone { fill: currentColor; stroke: none; }
 
 /* ---------- Animação de entrada ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -365,9 +463,12 @@ p  { margin: 0 0 1em; }
   .nav a:not(.btn)::after { display: none; }
   .nav .btn { margin-top: 1rem; }
 
-  .hero__inner, .split { grid-template-columns: 1fr; }
-  .hero__art { order: -1; }
-  .hero__art img { max-width: 240px; }
+  .split { grid-template-columns: 1fr; }
+  .hero__banner {
+    background:
+      linear-gradient(180deg, rgba(8, 28, 15, .55) 0%, rgba(8, 28, 15, .72) 100%),
+      url("../assets/fotos/hero-viveiro.jpg") center / cover no-repeat;
+  }
   .split__media { max-width: 420px; }
 }
 
